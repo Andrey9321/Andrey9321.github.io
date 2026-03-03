@@ -1,0 +1,1126 @@
+/**
+ * Стили страниц авторизации и регистрации
+ */
+
+/* Убираем margin у main-content когда внутри auth-page */
+.main-content:has(.auth-page) {
+    margin-top: 0 !important;
+}
+
+/* ===== Анимированный фон ===== */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    padding-top: 160px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #0f0f2e, #1a1a3e, #333152, #4a4568, #2d2b55, #3a1530, #1e1e4a, #0f0f2e);
+    background-size: 600% 600%;
+    animation: authGradient 12s ease infinite;
+}
+
+@keyframes authGradient {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 0%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 100%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Паттерн на фоне — медицинские кресты и круги */
+.auth-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M17 8h6v10h10v6H23v10h-6V24H7v-6h10V8z' fill='rgba(255,255,255,0.12)'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='2'/%3E%3C/svg%3E");
+    background-size: 80px 80px, 120px 120px;
+    background-position: 0 0, 40px 40px;
+    animation: authPatternMove 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes authPatternMove {
+    0% { background-position: 0 0, 40px 40px; }
+    100% { background-position: 80px 80px, 120px 120px; }
+}
+
+/* Дополнительный слой: пульсирующие волны */
+.auth-page::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1000px;
+    height: 1000px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(250, 42, 5, 0.15) 0%, rgba(250, 42, 5, 0.05) 30%, transparent 55%);
+    animation: authPulse 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes authPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.7); opacity: 0.4; }
+    50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+}
+
+/* Декоративные круги — яркие и заметные */
+.auth-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-bg-circle:nth-child(1) {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(250, 42, 5, 0.25) 0%, transparent 60%);
+    top: -150px;
+    right: -150px;
+    animation: authFloat1 14s ease-in-out infinite;
+}
+
+.auth-bg-circle:nth-child(2) {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(100, 80, 200, 0.3) 0%, transparent 60%);
+    bottom: -200px;
+    left: -200px;
+    animation: authFloat2 18s ease-in-out infinite;
+}
+
+.auth-bg-circle:nth-child(3) {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
+    top: 30%;
+    left: 5%;
+    animation: authFloat3 16s ease-in-out infinite;
+}
+
+.auth-bg-circle:nth-child(4) {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(250, 42, 5, 0.18) 0%, transparent 60%);
+    bottom: 15%;
+    right: 5%;
+    animation: authFloat4 12s ease-in-out infinite;
+}
+
+@keyframes authFloat1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(-60px, 80px) scale(1.2); }
+    50% { transform: translate(40px, 120px) scale(0.9); }
+    75% { transform: translate(-40px, 40px) scale(1.15); }
+}
+
+@keyframes authFloat2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(80px, -60px) scale(1.1); }
+    50% { transform: translate(120px, -100px) scale(1.2); }
+    75% { transform: translate(40px, -40px) scale(0.9); }
+}
+
+@keyframes authFloat3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(100px, -60px) scale(1.3); }
+    66% { transform: translate(-60px, 80px) scale(0.8); }
+}
+
+@keyframes authFloat4 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-80px, 60px) scale(1.25); }
+    66% { transform: translate(60px, -40px) scale(0.85); }
+}
+
+/* Плавающие иконки */
+.auth-floating-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.auth-floating-icon {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 40px;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.08));
+}
+
+.auth-floating-icon:nth-child(1) { top: 8%;  left: 5%;  font-size: 48px; animation: authIcon1 12s ease-in-out infinite; }
+.auth-floating-icon:nth-child(2) { top: 15%; right: 8%; font-size: 56px; animation: authIcon2 15s ease-in-out infinite; animation-delay: -2s; }
+.auth-floating-icon:nth-child(3) { top: 55%; left: 4%;  font-size: 42px; animation: authIcon3 13s ease-in-out infinite; animation-delay: -4s; }
+.auth-floating-icon:nth-child(4) { bottom: 12%; right: 6%; font-size: 50px; animation: authIcon4 16s ease-in-out infinite; animation-delay: -6s; }
+.auth-floating-icon:nth-child(5) { top: 35%; right: 12%; font-size: 36px; animation: authIcon5 11s ease-in-out infinite; animation-delay: -1s; }
+.auth-floating-icon:nth-child(6) { bottom: 28%; left: 10%; font-size: 46px; animation: authIcon6 14s ease-in-out infinite; animation-delay: -3s; }
+.auth-floating-icon:nth-child(7) { top: 70%; right: 18%; font-size: 38px; animation: authIcon7 17s ease-in-out infinite; animation-delay: -5s; }
+.auth-floating-icon:nth-child(8) { top: 5%;  left: 28%; font-size: 32px; animation: authIcon8 10s ease-in-out infinite; animation-delay: -7s; }
+
+@keyframes authIcon1 {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.15; }
+    25% { transform: translateY(-40px) rotate(15deg) scale(1.15); opacity: 0.25; }
+    50% { transform: translateY(20px) rotate(-10deg) scale(0.95); opacity: 0.1; }
+    75% { transform: translateY(-25px) rotate(12deg) scale(1.1); opacity: 0.22; }
+}
+
+@keyframes authIcon2 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.12; }
+    30% { transform: translate(-30px, -40px) rotate(-20deg); opacity: 0.28; }
+    60% { transform: translate(20px, 30px) rotate(15deg); opacity: 0.08; }
+}
+
+@keyframes authIcon3 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.12; }
+    33% { transform: translate(40px, -30px) rotate(20deg) scale(1.2); opacity: 0.25; }
+    66% { transform: translate(-20px, 40px) rotate(-15deg) scale(0.9); opacity: 0.08; }
+}
+
+@keyframes authIcon4 {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.15; }
+    50% { transform: translateY(-50px) rotate(-25deg); opacity: 0.3; }
+}
+
+@keyframes authIcon5 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+    25% { transform: translate(-25px, 35px) rotate(10deg); opacity: 0.22; }
+    75% { transform: translate(30px, -20px) rotate(-8deg); opacity: 0.18; }
+}
+
+@keyframes authIcon6 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0.12; }
+    40% { transform: translate(35px, -45px) rotate(18deg) scale(1.15); opacity: 0.28; }
+    70% { transform: translate(-15px, 25px) rotate(-12deg) scale(0.95); opacity: 0.08; }
+}
+
+@keyframes authIcon7 {
+    0%, 100% { transform: translateX(0) rotate(0deg); opacity: 0.12; }
+    50% { transform: translateX(-40px) rotate(20deg); opacity: 0.25; }
+}
+
+@keyframes authIcon8 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.1; }
+    33% { transform: translate(20px, 30px) rotate(-15deg); opacity: 0.22; }
+    66% { transform: translate(-30px, -20px) rotate(10deg); opacity: 0.15; }
+}
+
+/* ===== Форма авторизации (glassmorphism) ===== */
+.auth-container {
+    width: 100%;
+    max-width: 550px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    padding: 48px 44px;
+    box-sizing: border-box;
+    overflow: hidden;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    animation: authContainerAppear 0.6s ease-out;
+}
+
+@keyframes authContainerAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Декоративная линия сверху */
+.auth-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #333152, #fa2a05, #333152);
+    background-size: 200% 100%;
+    animation: authLineShimmer 3s ease infinite;
+}
+
+@keyframes authLineShimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.auth-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #333152;
+    margin: 0 0 28px;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.auth-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.auth-alert-error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.auth-row .auth-field {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-row .auth-field input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .auth-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.auth-field input {
+    padding: 14px 18px;
+    border: 2px solid #e8e8f0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    background: #fafafe;
+}
+
+.auth-field input:focus {
+    outline: none;
+    border-color: #333152;
+    box-shadow: 0 0 0 4px rgba(51, 49, 82, 0.1);
+    background: #fff;
+}
+
+.auth-field input::placeholder {
+    color: #aaa;
+}
+
+.auth-submit {
+    margin-top: 8px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #333152, #4a4568);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.5px;
+}
+
+.auth-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transition: left 0.5s ease;
+}
+
+.auth-submit:hover {
+    background: linear-gradient(135deg, #fa2a05, #ff5733);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(250, 42, 5, 0.3);
+}
+
+.auth-submit:hover::before {
+    left: 100%;
+}
+
+.auth-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(250, 42, 5, 0.2);
+}
+
+.auth-link {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+}
+
+.auth-link a {
+    color: #333152;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.auth-link a:hover {
+    color: #fa2a05;
+    text-decoration: underline;
+}
+
+/* Кнопки входа/регистрации в шапке */
+.auth-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: white !important;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.auth-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.auth-user-name {
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 20px 15px;
+        padding-top: 140px;
+    }
+    
+    .auth-container {
+        padding: 30px 24px;
+        border-radius: 16px;
+    }
+    
+    .auth-title {
+        font-size: 22px;
+    }
+    
+    .auth-floating-icon {
+        font-size: 28px !important;
+    }
+    
+    .auth-bg-circle:nth-child(1),
+    .auth-bg-circle:nth-child(2) {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+/* Профиль */
+.profile-page {
+    min-height: 100vh;
+    padding: 60px 20px;
+    padding-top: 160px;
+}
+
+.profile-page.auth-page {
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.profile-container {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    padding: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.profile-title {
+    font-size: 26px;
+    color: #333152;
+    margin-bottom: 8px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.profile-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #fa2a05, #ff6b3d);
+    margin: 12px auto 24px;
+    border-radius: 2px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.profile-label {
+    color: #666;
+    font-weight: 500;
+}
+
+.profile-value {
+    color: #333;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.profile-btn-cart {
+    background: #333152;
+    color: #fff;
+}
+
+.profile-btn-cart:hover {
+    background: #444;
+}
+
+.profile-btn-logout {
+    background: #f5f5f5;
+    color: #c62828;
+}
+
+.profile-btn-logout:hover {
+    background: #ffebee;
+}
+
+/* Страница корзины */
+.cart-page {
+    min-height: 60vh;
+    padding: 40px 20px;
+}
+
+.cart-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.cart-title {
+    font-size: 28px;
+    color: #333152;
+    margin-bottom: 20px;
+}
+
+.cart-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+    font-size: 18px;
+}
+
+.cart-empty i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.3;
+}
+
+.cart-continue-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    background: #333152;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s;
+    min-height: 48px;
+    box-sizing: border-box;
+}
+
+.cart-continue-btn:hover {
+    background: #fa2a05;
+}
+
+.cart-empty + .cart-continue-btn {
+    margin-top: 20px;
+}
+
+.cart-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.cart-item-image {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-name {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.cart-item-price {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.cart-item-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-quantity-input {
+    width: 60px;
+    padding: 6px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.cart-update-btn {
+    padding: 6px 12px;
+    background: #f0f0f0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.cart-update-btn:hover {
+    background: #e0e0e0;
+}
+
+.cart-item-total {
+    font-weight: 600;
+    font-size: 18px;
+    color: #333152;
+}
+
+.cart-remove-btn {
+    background: none;
+    border: none;
+    color: #c62828;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.cart-remove-btn:hover {
+    color: #b71c1c;
+}
+
+.cart-summary {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.cart-summary .cart-continue-btn,
+.cart-summary .cart-checkout-btn {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.cart-total {
+    font-size: 20px;
+    flex: 1;
+}
+
+.cart-checkout-btn {
+    padding: 12px 24px;
+    background: #333152;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    min-height: 48px;
+    box-sizing: border-box;
+}
+
+.cart-checkout-btn:hover {
+    background: #fa2a05;
+}
+
+.cart-checkout-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Страница оформления заказа */
+.checkout-page {
+    min-height: 60vh;
+    padding: 40px 20px;
+}
+
+.checkout-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.checkout-title {
+    font-size: 28px;
+    color: #333152;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.checkout-alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.checkout-alert-error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.checkout-content {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 40px;
+}
+
+.checkout-form-section {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.checkout-summary-section {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    height: fit-content;
+    position: sticky;
+    top: 140px;
+}
+
+.checkout-section-title {
+    font-size: 20px;
+    color: #333152;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.checkout-field {
+    margin-bottom: 20px;
+}
+
+.checkout-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.checkout-field input[type="text"],
+.checkout-field input[type="email"],
+.checkout-field input[type="tel"],
+.checkout-field textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.checkout-field input[type="radio"] {
+    margin-right: 8px;
+}
+
+.checkout-field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+    outline: none;
+    border-color: #333152;
+    box-shadow: 0 0 0 3px rgba(51, 49, 82, 0.1);
+}
+
+.checkout-submit-btn {
+    width: 100%;
+    padding: 16px 24px;
+    background: #333152;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 10px;
+}
+
+.checkout-submit-btn:hover {
+    background: #fa2a05;
+}
+
+.checkout-items {
+    margin-bottom: 20px;
+}
+
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.checkout-item:last-child {
+    border-bottom: none;
+}
+
+.checkout-item-info h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.checkout-item-info p {
+    font-size: 14px;
+    color: #666;
+}
+
+.checkout-item-total {
+    font-weight: 600;
+    color: #333152;
+    font-size: 16px;
+}
+
+.checkout-totals {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.checkout-total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 16px;
+}
+
+.checkout-total-final {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333152;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 2px solid #333152;
+}
+
+/* Страница успешного заказа */
+.order-success-page {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.order-success-container {
+    max-width: 600px;
+    background: #fff;
+    padding: 50px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.order-success-icon {
+    font-size: 80px;
+    color: #2ed573;
+    margin-bottom: 20px;
+}
+
+.order-success-title {
+    font-size: 28px;
+    color: #333152;
+    margin-bottom: 15px;
+}
+
+.order-success-message {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.order-success-info {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.order-success-info p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.order-success-email {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.order-success-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.order-success-btn {
+    padding: 14px 28px;
+    background: #333152;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: background 0.2s;
+    display: inline-block;
+}
+
+.order-success-btn:hover {
+    background: #fa2a05;
+}
+
+.order-success-btn-secondary {
+    background: #f5f5f5;
+    color: #333152;
+}
+
+.order-success-btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+/* Блок предложения оставить отзыв */
+.order-success-review-section {
+    margin: 30px 0;
+    padding: 25px;
+    background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+    border-radius: 12px;
+    border: 2px solid #e8e8e8;
+}
+
+.order-success-review-title {
+    font-size: 20px;
+    color: #333152;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.order-success-review-title i {
+    color: #ffc107;
+}
+
+.order-success-review-text {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.order-success-review-products {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.order-success-review-product {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.order-success-review-product:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.order-success-review-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #333;
+    transition: background 0.2s;
+}
+
+.order-success-review-link:hover {
+    background: #f9f9f9;
+    color: #fa2a05;
+}
+
+.order-success-review-link i {
+    color: #333152;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.order-success-review-link:hover i {
+    color: #fa2a05;
+}
+
+.order-success-review-link span {
+    flex: 1;
+    font-weight: 500;
+}
+
+@media (max-width: 968px) {
+    .checkout-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .checkout-summary-section {
+        position: static;
+    }
+}

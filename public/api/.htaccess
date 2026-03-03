@@ -1,0 +1,9 @@
+# Разрешаем POST запросы к PHP файлам
+<Files "*.php">
+    Require all granted
+</Files>
+
+# Разрешаем все методы HTTP
+<Limit GET POST PUT DELETE OPTIONS>
+    Require all granted
+</Limit>
