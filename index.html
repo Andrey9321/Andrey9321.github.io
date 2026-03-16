@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторные работы 15–20</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --bg-card: #020617;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.15);
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border: rgba(148, 163, 184, 0.3);
+            --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 16px;
+            background:
+                radial-gradient(circle at top left, #1d4ed8 0, transparent 55%),
+                radial-gradient(circle at bottom right, #a855f7 0, transparent 55%),
+                #020617;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--text-main);
+        }
+
+        .shell {
+            width: 100%;
+            max-width: 960px;
+            background: radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 55%), var(--bg);
+            border-radius: 24px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            backdrop-filter: blur(18px);
+        }
+
+        .shell-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot.red { background: #f97373; }
+        .dot.yellow { background: #facc15; }
+        .dot.green { background: #22c55e; }
+
+        .shell-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .shell-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.6);
+            color: var(--accent);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .content {
+            padding: 24px 24px 26px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .heading-main {
+            max-width: 70%;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 2.7vw, 2.2rem);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .heading-tag {
+            font-size: 0.8rem;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.9);
+            white-space: nowrap;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .lab-card {
+            position: relative;
+            padding: 16px 15px 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 60%), var(--bg-card);
+            overflow: hidden;
+            cursor: pointer;
+            transition:
+                transform 0.18s ease-out,
+                box-shadow 0.18s ease-out,
+                border-color 0.18s ease-out,
+                background 0.18s ease-out;
+        }
+
+        .lab-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.17), transparent 55%);
+            opacity: 0;
+            transition: opacity 0.18s ease-out;
+        }
+
+        .lab-card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .lab-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .lab-title {
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .lab-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .lab-topic {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            max-width: 75%;
+        }
+
+        .lab-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.6);
+        }
+
+        .lab-open span {
+            font-size: 0.9em;
+        }
+
+        .lab-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+            border-color: rgba(56, 189, 248, 0.85);
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.24), transparent 60%), var(--bg-card);
+        }
+
+        .lab-card:hover::before {
+            opacity: 1;
+        }
+
+        .lab-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.45);
+            padding-top: 10px;
+        }
+
+        @media (max-width: 640px) {
+            .shell {
+                border-radius: 18px;
+            }
+
+            .content {
+                padding: 18px 16px 20px;
+            }
+
+            .heading {
+                flex-direction: column;
+            }
+
+            .heading-main {
+                max-width: 100%;
+            }
+
+            .footer-note {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <header class="shell-header">
+            <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="shell-title">Лабораторные 15–20</div>
+            <div class="shell-badge">JavaScript · HTML · CSS</div>
+        </header>
+
+        <section class="content">
+            <div class="heading">
+                <div class="heading-main">
+                    <h1>Лабораторные работы 15–20</h1>
+                    <p class="subtitle">
+                        Выберите нужную лабораторную работу. Каждая ссылка открывает готовый проект в отдельной вкладке.
+                    </p>
+                </div>
+                <div class="heading-tag">Каталог работ</div>
+            </div>
+
+            <div class="grid">
+                <a class="lab-link" href="15/index.html" target="_blank">
+                    <article class="lab-card">
+                        <div class="lab-card-inner">
+                            <div class="lab-label">LR 15</div>
+                            <h2 class="lab-title">Работа с объектами</h2>
+                            <div class="lab-meta">
+                                <p class="lab-topic">Создание, доступ, удаление и перебор свойств объектов в JavaScript.</p>
+                                <span class="lab-open">
+                                    <span>Открыть</span>
+                                    <span>↗</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+                <a class="lab-link" href="16/16LR.html" target="_blank">
+                    <article class="lab-card">
+                        <div class="lab-card-inner">
+                            <div class="lab-label">LR 16</div>
+                            <h2 class="lab-title">ОOP: Тетрис</h2>
+                            <div class="lab-meta">
+                                <p class="lab-topic">Игровой проект «Тетрис» с использованием классов и наследования.</p>
+                                <span class="lab-open">
+                                    <span>Открыть</span>
+                                    <span>↗</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+                <a class="lab-link" href="17/index.html" target="_blank">
+                    <article class="lab-card">
+                        <div class="lab-card-inner">
+                            <div class="lab-label">LR 17</div>
+                            <h2 class="lab-title">Интернет‑магазин (медицина)</h2>
+                            <div class="lab-meta">
+                                <p class="lab-topic">Адаптивный интерфейс магазина медицинской одежды с анимациями.</p>
+                                <span class="lab-open">
+                                    <span>Открыть</span>
+                                    <span>↗</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+                <a class="lab-link" href="18/index.html" target="_blank">
+                    <article class="lab-card">
+                        <div class="lab-card-inner">
+                            <div class="lab-label">LR 18</div>
+                            <h2 class="lab-title">Формы и RegExp</h2>
+                            <div class="lab-meta">
+                                <p class="lab-topic">Получение данных форм, валидация и регулярные выражения в JS.</p>
+                                <span class="lab-open">
+                                    <span>Открыть</span>
+                                    <span>↗</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+
+                <a class="lab-link" href="19-20/index.html" target="_blank">
+                    <article class="lab-card">
+                        <div class="lab-card-inner">
+                            <div class="lab-label">LR 19–20</div>
+                            <h2 class="lab-title">JSON, Cookie, LocalStorage</h2>
+                            <div class="lab-meta">
+                                <p class="lab-topic">Интернет‑магазин с корзиной, Cookie и Local Storage.</p>
+                                <span class="lab-open">
+                                    <span>Открыть</span>
+                                    <span>↗</span>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                </a>
+            </div>
+
+            <div class="footer-note">
+                <span>Все лабораторные открываются в новой вкладке браузера.</span>
+                <span>Папка: <strong>lr15‑20</strong></span>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

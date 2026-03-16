@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Работа с объектами в JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .example {
+            background-color: #f4f4f4;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #4c6aaf;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #455aa0;
+        }
+        pre {
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Практические примеры работы с объектами в JavaScript</h1>
+
+    <div class="example">
+        <h2>1. Создание и использование объекта</h2>
+        <button onclick="demoObjectCreation()">Запустить пример</button>
+        <div id="output1"></div>
+    </div>
+
+    <div class="example">
+        <h2>2. Доступ к свойствам объекта</h2>
+        <button onclick="demoPropertyAccess()">Запустить пример</button>
+        <div id="output2"></div>
+    </div>
+
+    <div class="example">
+        <h2>3. Удаление свойства объекта</h2>
+        <button onclick="demoPropertyDeletion()">Запустить пример</button>
+        <div id="output3"></div>
+    </div>
+
+    <div class="example">
+        <h2>4. Проверка существования свойства</h2>
+        <button onclick="demoPropertyCheck()">Запустить пример</button>
+        <div id="output4"></div>
+    </div>
+
+    <div class="example">
+        <h2>5. Перебор свойств объекта</h2>
+        <button onclick="demoPropertyIteration()">Запустить пример</button>
+        <div id="output5"></div>
+    </div>
+
+
+    <script>
+        // 1. Создание и использование объекта
+        function demoObjectCreation() {
+            const output = document.getElementById('output1');
+            output.innerHTML = '<pre>';
+
+            // Создание объекта
+            const person = {
+                firstName: "Андрей",
+                lastName: "Юркевич",
+                age: 25,
+                hobbies: ["чтение", "путешествия", "йога"],
+                address: {
+                    city: "Гродно",
+                    street: "Ленина",
+                    house: 15
+                },
+                getFullName: function() {
+                    return `${this.firstName} ${this.lastName}`;
+                },
+                introduce: function() {
+                    return `Привет! Меня зовут ${this.getFullName()}, мне ${this.age} лет.`;
+                }
+            };
+
+            output.innerHTML += 'Создан объект "person":\n';
+            output.innerHTML += JSON.stringify(person, null, 2) + '\n\n';
+            output.innerHTML += 'Вызов методов объекта:\n';
+            output.innerHTML += `person.getFullName(): ${person.getFullName()}\n`;
+            output.innerHTML += `person.introduce(): ${person.introduce()}`;
+            output.innerHTML += '</pre>';
+        }
+
+        // 2. Доступ к свойствам объекта
+        function demoPropertyAccess() {
+            const output = document.getElementById('output2');
+            output.innerHTML = '<pre>';
+
+            const car = {
+                brand: "Toyota",
+                model: "Camry",
+                year: 2020,
+                "fuel type": "бензин"
+            };
+
+            output.innerHTML += 'Объект "car":\n';
+            output.innerHTML += JSON.stringify(car, null, 2) + '\n\n';
+            
+            output.innerHTML += 'Доступ через точечную нотацию:\n';
+            output.innerHTML += `car.brand = ${car.brand}\n`;
+            output.innerHTML += `car.model = ${car.model}\n\n`;
+            
+            output.innerHTML += 'Доступ через скобочную нотацию:\n';
+            output.innerHTML += `car["year"] = ${car["year"]}\n`;
+            output.innerHTML += `car["fuel type"] = ${car["fuel type"]}\n\n`;
+            
+            // Динамический доступ
+            const propertyName = "model";
+            output.innerHTML += 'Динамический доступ:\n';
+            output.innerHTML += `propertyName = "${propertyName}"\n`;
+            output.innerHTML += `car[propertyName] = ${car[propertyName]}`;
+
+            output.innerHTML += '</pre>';
+        }
+
+        // 3. Удаление свойства объекта
+        function demoPropertyDeletion() {
+            const output = document.getElementById('output3');
+            output.innerHTML = '<pre>';
+
+            const book = {
+                title: "JavaScript: The Good Parts",
+                author: "Douglas Crockford",
+                pages: 176,
+                publisher: "O'Reilly",
+                isbn: "978-0596517748"
+            };
+
+            output.innerHTML += 'Исходный объект "book":\n';
+            output.innerHTML += JSON.stringify(book, null, 2) + '\n\n';
+            
+            // Удаление свойства
+            delete book.publisher;
+            output.innerHTML += 'После удаления свойства "publisher":\n';
+            output.innerHTML += JSON.stringify(book, null, 2) + '\n\n';
+            
+            // Попытка удалить несуществующее свойство
+            delete book.edition;
+            output.innerHTML += 'После попытки удалить несуществующее свойство "edition":\n';
+            output.innerHTML += JSON.stringify(book, null, 2);
+
+            output.innerHTML += '</pre>';
+        }
+
+        // 4. Проверка существования свойства
+        function demoPropertyCheck() {
+            const output = document.getElementById('output4');
+            output.innerHTML = '<pre>';
+
+            const employee = {
+                name: "Алексей",
+                position: "Менеджер",
+                department: "Продажи",
+                salary: 75000
+            };
+
+            output.innerHTML += 'Объект "employee":\n';
+            output.innerHTML += JSON.stringify(employee, null, 2) + '\n\n';
+            
+            output.innerHTML += 'Проверка существования свойств с помощью оператора "in":\n';
+            output.innerHTML += `"name" in employee: ${"name" in employee}\n`;
+            output.innerHTML += `"department" in employee: ${"department" in employee}\n`;
+            output.innerHTML += `"experience" in employee: ${"experience" in employee}\n\n`;
+            
+            output.innerHTML += 'Проверка с помощью метода hasOwnProperty():\n';
+            output.innerHTML += `employee.hasOwnProperty("position"): ${employee.hasOwnProperty("position")}\n`;
+            output.innerHTML += `employee.hasOwnProperty("bonus"): ${employee.hasOwnProperty("bonus")}\n\n`;
+            
+            output.innerHTML += 'Проверка через сравнение с undefined:\n';
+            output.innerHTML += `employee.salary !== undefined: ${employee.salary !== undefined}\n`;
+            output.innerHTML += `employee.phone !== undefined: ${employee.phone !== undefined}`;
+
+            output.innerHTML += '</pre>';
+        }
+
+        // 5. Перебор свойств объекта
+        function demoPropertyIteration() {
+            const output = document.getElementById('output5');
+            output.innerHTML = '<pre>';
+
+            const smartphone = {
+                brand: "Samsung",
+                model: "Galaxy S21",
+                storage: "128GB",
+                color: "черный",
+                price: 69999
+            };
+
+            output.innerHTML += 'Объект "smartphone":\n';
+            output.innerHTML += JSON.stringify(smartphone, null, 2) + '\n\n';
+            
+            output.innerHTML += 'Перебор с помощью for...in:\n';
+            for (let key in smartphone) {
+                output.innerHTML += `${key}: ${smartphone[key]}\n`;
+            }
+            
+            output.innerHTML += '\nПеребор с помощью Object.keys():\n';
+            const keys = Object.keys(smartphone);
+            output.innerHTML += `Ключи: [${keys.join(', ')}]\n`;
+            keys.forEach(key => {
+                output.innerHTML += `${key}: ${smartphone[key]}\n`;
+            });
+            
+            output.innerHTML += '\nПеребор с помощью Object.values():\n';
+            const values = Object.values(smartphone);
+            output.innerHTML += `Значения: [${values.join(', ')}]\n`;
+            
+            output.innerHTML += '\nПеребор с помощью Object.entries():\n';
+            const entries = Object.entries(smartphone);
+            entries.forEach(([key, value]) => {
+                output.innerHTML += `${key} = ${value}\n`;
+            });
+
+            output.innerHTML += '</pre>';
+        }
+
+      
+    </script>
+</body>
+</html>

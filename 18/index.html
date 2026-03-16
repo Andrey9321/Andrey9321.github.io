@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: Формы, валидация и регулярные выражения</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .error {
+            color: #e74c3c;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .success {
+            color: #27ae60;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .output {
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 10px 15px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+        }
+        .tab-container {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background-color: white;
+            border-bottom: 1px solid white;
+            margin-bottom: -1px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .regex-example {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .regex-input {
+            width: 70%;
+            display: inline-block;
+        }
+        .regex-test {
+            width: 25%;
+            display: inline-block;
+            margin-left: 5px;
+        }
+        .regex-result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tab-container">
+        <div class="tab active" data-tab="task1">Задание 1: Получение данных из форм</div>
+        <div class="tab" data-tab="task2">Задание 2: Валидация форм</div>
+        <div class="tab" data-tab="task3">Задание 3: Регулярные выражения</div>
+    </div>
+
+    <!-- Задание 1: Получение данных из форм -->
+    <div id="task1" class="tab-content active container">
+       
+        
+        <form id="userForm">
+            <div class="form-group">
+                <label for="name">Имя:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Пол:</label>
+                <input type="radio" id="male" name="gender" value="мужской">
+                <label for="male" style="display: inline; font-weight: normal;">Мужской</label>
+                <input type="radio" id="female" name="gender" value="женский">
+                <label for="female" style="display: inline; font-weight: normal;">Женский</label>
+            </div>
+            
+            <div class="form-group">
+                <label>Интересы:</label>
+                <input type="checkbox" id="sports" name="interests" value="спорт">
+                <label for="sports" style="display: inline; font-weight: normal;">Спорт</label>
+                <input type="checkbox" id="music" name="interests" value="музыка">
+                <label for="music" style="display: inline; font-weight: normal;">Музыка</label>
+                <input type="checkbox" id="books" name="interests" value="книги">
+                <label for="books" style="display: inline; font-weight: normal;">Книги</label>
+            </div>
+            
+            <div class="form-group">
+                <label for="country">Страна:</label>
+                <select id="country" name="country">
+                    <option value="">Выберите страну</option>
+                    <option value="Россия">Россия</option>
+                    <option value="США">США</option>
+                    <option value="Германия">Германия</option>
+                    <option value="Франция">Франция</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="comments">Комментарии:</label>
+                <textarea id="comments" name="comments" rows="4"></textarea>
+            </div>
+            
+            <button type="button" id="submitForm">Отправить форму</button>
+            <button type="reset">Сбросить</button>
+        </form>
+        
+        <h3>Полученные данные:</h3>
+        <div id="formOutput" class="output"></div>
+    </div>
+
+    <!-- Задание 2: Валидация форм -->
+    <div id="task2" class="tab-content container">
+        
+        
+        <h3>1. Валидация через атрибуты HTML5</h3>
+        <form id="html5Form">
+            <div class="form-group">
+                <label for="requiredField">Обязательное поле:</label>
+                <input type="text" id="requiredField" name="requiredField" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="emailField">Email:</label>
+                <input type="email" id="emailField" name="emailField" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="numberField">Число от 1 до 100:</label>
+                <input type="number" id="numberField" name="numberField" min="1" max="100" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="patternField">Только буквы (минимум 3):</label>
+                <input type="text" id="patternField" name="patternField" pattern="[A-Za-zА-Яа-я]{3,}" required>
+            </div>
+            
+            <button type="submit">Проверить HTML5 валидацию</button>
+        </form>
+        
+        <h3>2. Валидация через JavaScript</h3>
+        <form id="jsForm">
+            <div class="form-group">
+                <label for="jsName">Имя (только буквы):</label>
+                <input type="text" id="jsName" name="jsName">
+                <div id="jsNameError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="jsPhone">Телефон (формат: +7(XXX)XXX-XX-XX):</label>
+                <input type="text" id="jsPhone" name="jsPhone">
+                <div id="jsPhoneError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="jsPassword">Пароль (минимум 8 символов, буквы и цифры):</label>
+                <input type="password" id="jsPassword" name="jsPassword">
+                <div id="jsPasswordError" class="error"></div>
+            </div>
+            
+            <button type="button" id="validateJS">Проверить JS валидацию</button>
+        </form>
+        
+        <div id="validationResult" class="output"></div>
+    </div>
+
+    <!-- Задание 3: Регулярные выражения -->
+    <div id="task3" class="tab-content container">
+    
+        <div class="regex-example">
+            <h4>1. Метод test() - проверка соответствия</h4>
+            <p>Проверяет, соответствует ли строка регулярному выражению (возвращает true/false)</p>
+            <input type="text" id="testInput" class="regex-input" placeholder="Введите email для проверки">
+            <button id="testRegex" class="regex-test">Проверить</button>
+            <div id="testResult" class="regex-result"></div>
+        </div>
+        
+        <div class="regex-example">
+            <h4>2. Метод exec() - поиск совпадений</h4>
+            <p>Выполняет поиск совпадения в строке и возвращает массив с информацией или null</p>
+            <input type="text" id="execInput" class="regex-input" placeholder="Введите дату в формате ДД.ММ.ГГГГ">
+            <button id="execRegex" class="regex-test">Найти</button>
+            <div id="execResult" class="regex-result"></div>
+        </div>
+        
+        <div class="regex-example">
+            <h4>3. Метод match() - поиск всех совпадений</h4>
+            <p>Возвращает массив всех совпадений или null, если совпадений нет</p>
+            <textarea id="matchInput" class="regex-input" placeholder="Введите текст с числами" rows="3"></textarea>
+            <button id="matchRegex" class="regex-test">Найти числа</button>
+            <div id="matchResult" class="regex-result"></div>
+        </div>
+        
+        <div class="regex-example">
+            <h4>4. Метод replace() - замена совпадений</h4>
+            <p>Заменяет совпадения с регулярным выражением на указанную строку</p>
+            <textarea id="replaceInput" class="regex-input" placeholder="Введите текст для замены email на [EMAIL]" rows="3"></textarea>
+            <button id="replaceRegex" class="regex-test">Заменить</button>
+            <div id="replaceResult" class="regex-result"></div>
+        </div>
+        
+        <div class="regex-example">
+            <h4>5. Метод search() - поиск позиции</h4>
+            <p>Возвращает индекс первого совпадения или -1, если совпадений нет</p>
+            <input type="text" id="searchInput" class="regex-input" placeholder="Введите текст для поиска слова 'JavaScript'">
+            <button id="searchRegex" class="regex-test">Найти позицию</button>
+            <div id="searchResult" class="regex-result"></div>
+        </div>
+        
+        <div class="regex-example">
+            <h4>6. Метод split() - разделение строки</h4>
+            <p>Разделяет строку на массив подстрок с использованием регулярного выражения</p>
+            <input type="text" id="splitInput" class="regex-input" placeholder="Введите числа, разделенные запятыми или пробелами">
+            <button id="splitRegex" class="regex-test">Разделить</button>
+            <div id="splitResult" class="regex-result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Задание 1: Получение данных из форм
+        document.getElementById('submitForm').addEventListener('click', function() {
+            // Получаем значения из формы
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            // Получаем значение переключателя (radio)
+            let gender = '';
+            const genderElements = document.getElementsByName('gender');
+            for (const element of genderElements) {
+                if (element.checked) {
+                    gender = element.value;
+                    break;
+                }
+            }
+            
+            // Получаем значения флажков (checkboxes)
+            const interestsElements = document.getElementsByName('interests');
+            const interests = [];
+            for (const element of interestsElements) {
+                if (element.checked) {
+                    interests.push(element.value);
+                }
+            }
+            
+            // Получаем значение списка (select)
+            const country = document.getElementById('country').value;
+            
+            // Получаем значение текстовой области
+            const comments = document.getElementById('comments').value;
+            
+            // Формируем вывод
+            const output = document.getElementById('formOutput');
+            output.innerHTML = `
+                Имя: ${name}
+                Email: ${email}
+                Пол: ${gender}
+                Интересы: ${interests.join(', ')}
+                Страна: ${country}
+                Комментарии: ${comments}
+            `;
+        });
+
+        // Задание 2: Валидация форм
+        
+        // 1. Валидация через HTML5
+        document.getElementById('html5Form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('validationResult').innerHTML = 'HTML5 валидация пройдена успешно!';
+        });
+        
+        // 2. Валидация через JavaScript
+        document.getElementById('validateJS').addEventListener('click', function() {
+            // Очищаем предыдущие ошибки
+            document.getElementById('jsNameError').textContent = '';
+            document.getElementById('jsPhoneError').textContent = '';
+            document.getElementById('jsPasswordError').textContent = '';
+            
+            let isValid = true;
+            const result = document.getElementById('validationResult');
+            
+            // Валидация имени (только буквы)
+            const name = document.getElementById('jsName').value;
+            const nameRegex = /^[A-Za-zА-Яа-я\s]+$/;
+            if (!name) {
+                document.getElementById('jsNameError').textContent = 'Имя обязательно для заполнения';
+                isValid = false;
+            } else if (!nameRegex.test(name)) {
+                document.getElementById('jsNameError').textContent = 'Имя должно содержать только буквы';
+                isValid = false;
+            }
+            
+            // Валидация телефона
+            const phone = document.getElementById('jsPhone').value;
+            const phoneRegex = /^\+7\(\d{3}\)\d{3}-\d{2}-\d{2}$/;
+            if (!phone) {
+                document.getElementById('jsPhoneError').textContent = 'Телефон обязателен для заполнения';
+                isValid = false;
+            } else if (!phoneRegex.test(phone)) {
+                document.getElementById('jsPhoneError').textContent = 'Телефон должен быть в формате +7(XXX)XXX-XX-XX';
+                isValid = false;
+            }
+            
+            // Валидация пароля
+            const password = document.getElementById('jsPassword').value;
+            const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+            if (!password) {
+                document.getElementById('jsPasswordError').textContent = 'Пароль обязателен для заполнения';
+                isValid = false;
+            } else if (!passwordRegex.test(password)) {
+                document.getElementById('jsPasswordError').textContent = 'Пароль должен содержать минимум 8 символов, включая буквы и цифры';
+                isValid = false;
+            }
+            
+            // Вывод результата
+            if (isValid) {
+                result.innerHTML = 'JS валидация пройдена успешно!';
+                result.className = 'output success';
+            } else {
+                result.innerHTML = 'Обнаружены ошибки в форме. Пожалуйста, исправьте их.';
+                result.className = 'output error';
+            }
+        });
+
+        // Задание 3: Регулярные выражения
+        
+        // 1. Метод test()
+        document.getElementById('testRegex').addEventListener('click', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const input = document.getElementById('testInput').value;
+            const result = document.getElementById('testResult');
+            
+            if (emailRegex.test(input)) {
+                result.textContent = '✓ Email корректен';
+                result.style.color = 'green';
+            } else {
+                result.textContent = '✗ Email некорректен';
+                result.style.color = 'red';
+            }
+        });
+        
+        // 2. Метод exec()
+        document.getElementById('execRegex').addEventListener('click', function() {
+            const dateRegex = /(\d{2})\.(\d{2})\.(\d{4})/;
+            const input = document.getElementById('execInput').value;
+            const result = document.getElementById('execResult');
+            
+            const match = dateRegex.exec(input);
+            if (match) {
+                result.textContent = `Найдена дата: ${match[0]} (день: ${match[1]}, месяц: ${match[2]}, год: ${match[3]})`;
+                result.style.color = 'green';
+            } else {
+                result.textContent = 'Дата в формате ДД.ММ.ГГГГ не найдена';
+                result.style.color = 'red';
+            }
+        });
+        
+        // 3. Метод match()
+        document.getElementById('matchRegex').addEventListener('click', function() {
+            const numberRegex = /\d+/g;
+            const input = document.getElementById('matchInput').value;
+            const result = document.getElementById('matchResult');
+            
+            const matches = input.match(numberRegex);
+            if (matches) {
+                result.textContent = `Найдены числа: ${matches.join(', ')}`;
+                result.style.color = 'green';
+            } else {
+                result.textContent = 'Числа не найдены';
+                result.style.color = 'red';
+            }
+        });
+        
+        // 4. Метод replace()
+        document.getElementById('replaceRegex').addEventListener('click', function() {
+            const emailRegex = /[^\s@]+@[^\s@]+\.[^\s@]+/g;
+            const input = document.getElementById('replaceInput').value;
+            const result = document.getElementById('replaceResult');
+            
+            const replaced = input.replace(emailRegex, '[EMAIL]');
+            result.textContent = `Результат замены: ${replaced}`;
+            result.style.color = 'green';
+        });
+        
+        // 5. Метод search()
+        document.getElementById('searchRegex').addEventListener('click', function() {
+            const jsRegex = /JavaScript/i;
+            const input = document.getElementById('searchInput').value;
+            const result = document.getElementById('searchResult');
+            
+            const position = input.search(jsRegex);
+            if (position !== -1) {
+                result.textContent = `Слово 'JavaScript' найдено на позиции: ${position}`;
+                result.style.color = 'green';
+            } else {
+                result.textContent = `Слово 'JavaScript' не найдено`;
+                result.style.color = 'red';
+            }
+        });
+        
+        // 6. Метод split()
+        document.getElementById('splitRegex').addEventListener('click', function() {
+            const separatorRegex = /[\s,]+/;
+            const input = document.getElementById('splitInput').value;
+            const result = document.getElementById('splitResult');
+            
+            const parts = input.split(separatorRegex);
+            result.textContent = `Разделенные элементы: [${parts.join(', ')}]`;
+            result.style.color = 'green';
+        });
+
+        // Переключение между вкладками
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Убираем активный класс у всех вкладок и контента
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Добавляем активный класс текущей вкладке и соответствующему контенту
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
